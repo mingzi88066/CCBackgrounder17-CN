@@ -34,6 +34,17 @@
 - 开启「自动切换开关」并在下方列表勾选 App 后，每次打开该 App 会自动开启保活。
 - 部分 App 自身会在后台主动退出或崩溃重启，保活无法覆盖这种情况。
 
+## 安装包与越狱环境
+
+`packages/` 里有两个布局不同的包，按越狱类型选，**不要装错**：
+
+| 越狱类型 | 包名 | 架构字段 | 文件布局 |
+| --- | --- | --- | --- |
+| Dopamine / 传统无根（rootless） | `..._1.0.4_iphoneos-arm64.deb` | `iphoneos-arm64` | `/var/jb/Library/...` |
+| 隐根 rootHide（roothide） | `..._1.0.5_iphoneos-arm64e.deb` | `iphoneos-arm64e` | 直接落在 jbroot 根：`Library/...` |
+
+隐根版等价于 rootless 包经 rootHide Patcher 转换后的结果：去掉 `var/jb` 前缀、`Architecture` 改为 `iphoneos-arm64e`。插件二进制本身已带 `@loader_path/.jbroot/...` 的 rpath，两种环境共用同一份 arm64e 二进制，无需再手工转换。
+
 ## 从源码构建
 
 需要 macOS 或 Linux 上的 [Theos](https://theos.dev) 环境，并准备 iOS 14.5+ SDK：
