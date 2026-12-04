@@ -8,7 +8,7 @@
 			<key>cell</key>
 			<string>PSGroupCell</string>
 			<key>label</key>
-			<string>Tweak State</string>
+			<string>插件设置</string>
 		</dict>
 		<dict>
 			<key>cell</key>
@@ -22,15 +22,15 @@
 			<key>key</key>
 			<string>isTweakEnabled</string>
 			<key>label</key>
-			<string>Auto-Toggle Enabled</string>
+			<string>自动切换开关</string>
 		</dict>
 		<dict>
 			<key>cell</key>
 			<string>PSGroupCell</string>
 			<key>label</key>
-			<string>APPLICATIONS</string>
+			<string>应用程序</string>
 			<key>footerText</key>
-			<string>Choose which applications automatically get the Background Mode toggle enabled when opened.</string>
+			<string>选择在打开时自动启用「后台运行」开关的应用程序。</string>
 		</dict>
 		<dict>
 			<key>cell</key>
@@ -44,7 +44,7 @@
 			<key>key</key>
 			<string>selectedApps</string>
 			<key>label</key>
-			<string>Applications</string>
+			<string>应用程序</string>
 			<key>sections</key>
 			<array>
 				<dict>
@@ -63,7 +63,7 @@
 			<key>cell</key>
 			<string>PSGroupCell</string>
 			<key>label</key>
-			<string>ABOUT ME</string>
+			<string>关于</string>
 		</dict>
 		<dict>
 			<key>action</key>
@@ -73,7 +73,7 @@
 			<key>icon</key>
 			<string>donate.png</string>
 			<key>label</key>
-			<string>Buy me a beer ;)</string>
+			<string>请我喝杯啤酒 ;)</string>
 		</dict>
 		<dict>
 			<key>action</key>
@@ -83,7 +83,7 @@
 			<key>icon</key>
 			<string>Twitter.png</string>
 			<key>label</key>
-			<string>Follow me on Twitter</string>
+			<string>关注我的 Twitter</string>
 		</dict>
 		<dict>
 			<key>action</key>
@@ -93,13 +93,13 @@
 			<key>icon</key>
 			<string>GitHub.png</string>
 			<key>label</key>
-			<string>Source Code</string>
+			<string>源代码</string>
 		</dict>
 		<dict>
 			<key>cell</key>
 			<string>PSGroupCell</string>
 			<key>footerText</key>
-			<string>Made by: 0xkuj</string>
+			<string>作者：0xkuj　｜　中文版汉化：mingzi</string>
 		</dict>
 	</array>
 	<key>title</key>

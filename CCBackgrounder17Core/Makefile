@@ -1,5 +1,5 @@
 export TARGET = iphone:clang:14.5:14.5
-export ARCHS = arm64 arm64e
+export ARCHS = arm64
 
 include $(THEOS)/makefiles/common.mk
 

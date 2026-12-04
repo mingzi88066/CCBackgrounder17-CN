@@ -1,9 +1,9 @@
 Package: com.0xkuj.ccbackgrounder17
-Name: CCBackgrounder17
-Version: 1.0.0
+Name: CCBackgrounder17 中文版
+Version: 1.0.1
 Architecture: iphoneos-arm64
-Description: Add "Toggle Background Mode" action to Control Center, with an optional auto-toggle for chosen apps.
-Maintainer: 0xkuj
-Author: 0xkuj
+Description: 为控制中心添加「后台运行」开关，可为指定 App 自动开启。
+Maintainer: mingzi
+Author: 0xkuj (中文版汉化: mingzi)
 Section: Tweaks
 Depends: mobilesubstrate, com.opa334.ccsupport, com.opa334.altlist, firmware (>= 17.0)

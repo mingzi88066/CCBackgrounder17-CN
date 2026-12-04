@@ -1,7 +1,8 @@
-include $(THEOS)/makefiles/common.mk
-
 export TARGET = iphone:clang:14.5:14.5
-export ARCHS = arm64 arm64e
+export ARCHS = arm64
+export THEOS_PACKAGE_SCHEME = rootless
+
+include $(THEOS)/makefiles/common.mk
 
 BUNDLE_NAME = CCBackgrounder17
 CCBackgrounder17_BUNDLE_EXTENSION = bundle
