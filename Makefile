@@ -17,3 +17,5 @@ after-install::
 include $(THEOS_MAKE_PATH)/bundle.mk
 SUBPROJECTS += CCBackgrounder17Core CCBackgrounder17Prefs
 include $(THEOS_MAKE_PATH)/aggregate.mk
+
+export ADDITIONAL_LDFLAGS = -Wl,-fixup_chains

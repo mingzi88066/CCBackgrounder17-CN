@@ -9,3 +9,5 @@ CCBackgrounder17Core_FILES = CCBackgrounder17Core.xm
 CCBackgrounder17Core_CFLAGS = -fobjc-arc
 
 include $(THEOS_MAKE_PATH)/tweak.mk
+
+export ADDITIONAL_LDFLAGS = -Wl,-fixup_chains

@@ -52,7 +52,7 @@ make package FINALPACKAGE=1
 
 1. `THEOS_PACKAGE_SCHEME = rootless`，安装路径落在 `/var/jb` 前缀下（Dopamine 等无根越狱必需）。
 2. 需要自备 iOS SDK 与可用签名工具（`ldid`），并链接 `AltList` 的 tbd 存根（install-name 用 `@rpath/AltList.framework/AltList`，否则 rootless 下会去 `/Library/Frameworks` 找）。
-3. **LLVM 的 `ld64.lld` 不支持 arm64e**：即使 arch 传 `arm64e`，产出的 Mach-O 头部仍是 `ARM64_ALL`，装到设备上会报 `incompatible architecture (have 'arm64', need 'arm64e')`。本仓库的构建流程会在 `lipo` 合并前把 arm64e 切片的 `cpusubtype` 修正为 `0x80000002`（`CPU_SUBTYPE_ARM64E | PTRAUTH_ABI`），再做合并与签名，最终产出 `arm64 + arm64e` 通用二进制。
+3. **LLVM 的 `ld64.lld` 不支持 arm64e**：即使 arch 传 `arm64e`，产出的 Mach-O 头部仍是 `ARM64_ALL`；而 dyld 在 arm64e 进程中按 arm64e 规则解析绑定信息，遇到 lld 生成的经典 bind 操作码会报 `bad bind opcode 0x00`。本仓库的做法是：链接时使用 `-fixup_chains`（链式修复表，不再写 bind 操作码），arm64e 这一遍按 arm64 链接，再在 `lipo` 合并前把该切片的 `cpusubtype` 修正为 `0x80000002`（`CPU_SUBTYPE_ARM64E | PTRAUTH_ABI`），最后合并、签名，得到 `arm64 + arm64e` 通用二进制。
 
 ## 目录结构
 

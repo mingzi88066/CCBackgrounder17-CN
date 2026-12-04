@@ -13,3 +13,5 @@ CCBackgrounder17Prefs_EXTRA_FRAMEWORKS = AltList
 CCBackgrounder17Prefs_CFLAGS = -fobjc-arc
 
 include $(THEOS_MAKE_PATH)/bundle.mk
+
+export ADDITIONAL_LDFLAGS = -Wl,-fixup_chains
