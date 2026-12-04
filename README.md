@@ -46,13 +46,14 @@ make package FINALPACKAGE=1
 
 产物位于 `packages/` 目录。
 
-### Linux 下构建的注意事项
+### 关于 Linux 构建（重要）
 
-已经在 macOS 之外的 Linux 环境验证过可以完整构建：
+Linux 上的 Theos 可以完成编译，但**产物无法在 iOS 17 设备上安全运行**，原因有两层：
 
-1. `THEOS_PACKAGE_SCHEME = rootless`，安装路径落在 `/var/jb` 前缀下（Dopamine 等无根越狱必需）。
-2. 需要自备 iOS SDK 与可用签名工具（`ldid`），并链接 `AltList` 的 tbd 存根（install-name 用 `@rpath/AltList.framework/AltList`，否则 rootless 下会去 `/Library/Frameworks` 找）。
-3. **LLVM 的 `ld64.lld` 不支持 arm64e**：即使 arch 传 `arm64e`，产出的 Mach-O 头部仍是 `ARM64_ALL`；而 dyld 在 arm64e 进程中按 arm64e 规则解析绑定信息，遇到 lld 生成的经典 bind 操作码会报 `bad bind opcode 0x00`。本仓库的做法是：链接时使用 `-fixup_chains`（链式修复表，不再写 bind 操作码），arm64e 这一遍按 arm64 链接，再在 `lipo` 合并前把该切片的 `cpusubtype` 修正为 `0x80000002`（`CPU_SUBTYPE_ARM64E | PTRAUTH_ABI`），最后合并、签名，得到 `arm64 + arm64e` 通用二进制。
+1. Ubuntu 的 clang 虽接受 `-target arm64e`，但不会生成 arm64e 的指针认证代码（无 `pacibsp`），也不会生成 `__auth_stubs` / `__auth_got`；
+2. LLVM `ld64.lld` 没有 arm64e 后端：`-arch arm64e` 只会写出 `cpusubtype = ARM64_ALL`，即使手工把头部改成 `0x80000002`、再改用 `-fixup_chains` 绕过 `bad bind opcode`，产物仍然缺少 arm64e 的认证桩，注入 SpringBoard 后会崩溃进安全模式。
+
+因此 `packages/` 里的中文版安装包是以**原作者编译并签名的 arm64e 二进制**为底包，仅替换了本地化资源（`Root.plist`、`Info.plist`）与 `control`，二进制未做任何改动。要在 Linux 上从源码构建只适合查看编译流程，实际装机请用 macOS + Xcode 工具链（Apple 的 clang/ld64 才能产出合规的 arm64e）。
 
 ## 目录结构
 
