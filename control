@@ -1,6 +1,6 @@
 Package: com.0xkuj.ccbackgrounder17
 Name: CCBackgrounder17 中文版
-Version: 1.0.1
+Version: 1.0.2
 Architecture: iphoneos-arm64
 Description: 为控制中心添加「后台运行」开关，可为指定 App 自动开启。
 Maintainer: mingzi
